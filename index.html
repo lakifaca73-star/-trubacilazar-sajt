@@ -1,6 +1,47 @@
 <!doctype html>
 <html lang="sr">
 <head> 
+  
+<!-- GOOGLE ADS - PRAĆENJE KLIKA NA POZIV -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18451084183"></script>
+
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'AW-18451084183');
+
+  function gtag_report_conversion(url) {
+    var done = false;
+
+    function continueToCall() {
+      if (done || !url) return;
+      done = true;
+      window.location.href = url;
+    }
+
+    gtag('event', 'conversion', {
+      'send_to': 'AW-18451084183/_yGaCNvM-sUdEJfnlN5E',
+      'value': 1.0,
+      'currency': 'USD',
+      'event_callback': continueToCall
+    });
+
+    setTimeout(continueToCall, 1000);
+    return false;
+  }
+
+  document.addEventListener('click', function(event) {
+    var link = event.target.closest('a[href^="tel:"]');
+
+    if (!link) return;
+
+    event.preventDefault();
+    gtag_report_conversion(link.href);
+  });
+</script>
+<!-- KRAJ GOOGLE ADS KODA -->
+
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#073b36">
